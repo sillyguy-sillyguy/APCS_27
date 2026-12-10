@@ -26,10 +26,33 @@ class starter {
             passwords[i] = line;
 			i++;
         }  
-
-		/* ----------------------------------------------------------------------------------------- */
-		// Start here, use the array passwords
-
+        String[] schar = {"!","@","#","$","%","^","&","*"};
+        int S3Pass = 0;
+        int S2Pass = 0;
+        int S1Pass = 0;
+        int NSPass = 0;
+		for(int j = 0; j<passwords.length; j++){
+            if((passwords[j].length()>=8)&&(passwords[j].contains(schar[0])||(passwords[j].contains(schar[1]))||(passwords[j].contains(schar[2]))||(passwords[j].contains(schar[3]))||(passwords[j].contains(schar[4]))||(passwords[j].contains(schar[5]))||(passwords[j].contains(schar[6]))||(passwords[j].contains(schar[7])))){
+                S3Pass++;
+            }
+            else{
+            if(passwords[j].contains(schar[0])||(passwords[j].contains(schar[1]))||(passwords[j].contains(schar[2]))||(passwords[j].contains(schar[3]))||(passwords[j].contains(schar[4]))||(passwords[j].contains(schar[5]))||(passwords[j].contains(schar[6]))||(passwords[j].contains(schar[7]))){
+                S2Pass++;
+            }
+            else{
+            if(passwords[j].length()>=8){
+                S1Pass++;
+             }
+             else{
+                NSPass++;
+            }
+          }
+         }
+        }
+        System.out.println("There are "+S1Pass+" passwords of strength 1 with 8 or more characters long.");
+        System.out.println("There are "+S2Pass+" passwords of strength 2 with a special symbol.");
+        System.out.println("There are "+S3Pass+" passwords of strength 3 with both strength 1 and 2.");
+        System.out.println("There are "+NSPass+" passwords with no strength.");
 		
 	}
 }
